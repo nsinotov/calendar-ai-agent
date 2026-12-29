@@ -46,22 +46,22 @@ flowchart TD
 
 ## 3. Modules
 
-| Module | Responsibility |
-|---|---|
-| `app/` | Message handling, access control, commands, agent context, per-user calendar resolution |
-| `agent/` | Tool-use loop, system prompt (incl. onboarding), tools: calendar, notes, settings, preferences, reminders, `get_capabilities`, experimental suggestions |
-| `llm/` | `LlmProvider` interface, Anthropic and OpenAI implementations, neutral message types, unified `LlmError` |
-| `calendar/` | `CalendarProvider` interface, Google implementation, unified `CalendarError` |
-| `messaging/` | `MessagingProvider` interface, Telegram implementation, splitting of messages over 4096 chars |
-| `notes/` | Notes grouped by context, stored in SQLite |
-| `memory/` | Users and roles, chat history, settings (JSON blob + Zod), preferences, per-event reminders, sent-message marks |
-| `billing/` | LLM spend tracking, low-balance warnings, out-of-credits mode |
-| `scheduler/` | 1-minute tick and jobs: summaries, reminders, cleanup, activity |
-| `secrets/` | Encryption of calendar credentials (AES-256-GCM) |
-| `db/` | SQLite connection (WAL), versioned migrations (`PRAGMA user_version`), `createStorage` factory |
-| `logging/` | Logger with console and file providers, admin error alerts in Telegram |
-| `scripts/` | Admin CLI: `add-user`, `set-balance`, demo generation |
-| `config/` | Environment variables, validated with Zod at startup |
+| Module       | Responsibility                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/`       | Message handling, access control, commands, agent context, per-user calendar resolution                                                                 |
+| `agent/`     | Tool-use loop, system prompt (incl. onboarding), tools: calendar, notes, settings, preferences, reminders, `get_capabilities`, experimental suggestions |
+| `llm/`       | `LlmProvider` interface, Anthropic and OpenAI implementations, neutral message types, unified `LlmError`                                                |
+| `calendar/`  | `CalendarProvider` interface, Google implementation, unified `CalendarError`                                                                            |
+| `messaging/` | `MessagingProvider` interface, Telegram implementation, splitting of messages over 4096 chars                                                           |
+| `notes/`     | Notes grouped by context, stored in SQLite                                                                                                              |
+| `memory/`    | Users and roles, chat history, settings (JSON blob + Zod), preferences, per-event reminders, sent-message marks                                         |
+| `billing/`   | LLM spend tracking, low-balance warnings, out-of-credits mode                                                                                           |
+| `scheduler/` | 1-minute tick and jobs: summaries, reminders, cleanup, activity                                                                                         |
+| `secrets/`   | Encryption of calendar credentials (AES-256-GCM)                                                                                                        |
+| `db/`        | SQLite connection (WAL), versioned migrations (`PRAGMA user_version`), `createStorage` factory                                                          |
+| `logging/`   | Logger with console and file providers, admin error alerts in Telegram                                                                                  |
+| `scripts/`   | Admin CLI: `add-user`, `set-balance`, demo generation                                                                                                   |
+| `config/`    | Environment variables, validated with Zod at startup                                                                                                    |
 
 ## 4. Key design decisions
 
